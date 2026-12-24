@@ -1644,6 +1644,7 @@ class ExtendedFamilyTabModule extends AbstractModule
 
     /**
      * Start with the close family and without statistics. Otherwise, the tab is very long for large families.
+     * The filters calculate the whole family again for each combination, which takes several seconds.
      * Users can still select the other parts, and administrators can change all settings.
      */
     private function storeInitialSettings(): void
@@ -1652,7 +1653,7 @@ class ExtendedFamilyTabModule extends AbstractModule
             return;
         }
 
-        foreach (['show_summary', 'show_summary_statistics', 'show_family_events', 'show_blood_relationships', 'show_relationship_coefficients', 'show_dna_support', 'show_generation_timeline', 'count_partner_chains', 'show_degree_labels', 'show_degree_table', 'show_parameters'] as $preference) {
+        foreach (['show_summary', 'show_summary_statistics', 'show_family_events', 'show_blood_relationships', 'show_relationship_coefficients', 'show_dna_support', 'show_generation_timeline', 'count_partner_chains', 'show_degree_labels', 'show_degree_table', 'show_parameters', 'show_filter_options'] as $preference) {
             $this->setPreference($preference, '1');
         }
 
