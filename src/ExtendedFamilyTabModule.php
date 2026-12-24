@@ -1155,10 +1155,8 @@ class ExtendedFamilyTabModule extends AbstractModule
     public function getCssAction() : ResponseInterface
     {
         return response(
-            file_get_contents($this->resourcesFolder() . 'css' . DIRECTORY_SEPARATOR . self::CUSTOM_MODULE . '.css'),
-            200,
-            ['content-type' => 'text/css']
-        );
+            file_get_contents($this->resourcesFolder() . 'css' . DIRECTORY_SEPARATOR . self::CUSTOM_MODULE . '.css')
+        )->withHeader('content-type', 'text/css');
     }
 
     /** {@inheritdoc} */
@@ -1186,7 +1184,7 @@ class ExtendedFamilyTabModule extends AbstractModule
             'module'                => $this->name(),
             'individual'            => $individual,
             'extfam_obj'            => $this->getExtendedFamily($individual, $this->requestedFamilyPartsFromCurrentRequest($individual)),
-            'extended_family_css'   => route('module', ['module' => $this->name(), 'action' => 'Css']),
+            'extended_family_css'   => \Hartenthaler\Webtrees\Module\ExtendedFamily\Support\WebtreesCompatibility::moduleRoute(['module' => $this->name(), 'action' => 'Css']),
             'clippings_cart_action' => $clippings_cart_action,
             ]);
         }
@@ -1370,7 +1368,7 @@ class ExtendedFamilyTabModule extends AbstractModule
         FlashMessages::getMessages();
 
         return $this->viewResponse($this->name() . '::print', [
-            'extended_family_css' => route('module', ['module' => $this->name(), 'action' => 'Css']),
+            'extended_family_css' => \Hartenthaler\Webtrees\Module\ExtendedFamily\Support\WebtreesCompatibility::moduleRoute(['module' => $this->name(), 'action' => 'Css']),
             'extfam_obj'          => $extfam_obj,
             'filterObj'           => $extfam_obj->filters[$filterOption],
             'filterOption'        => $filterOption,
@@ -1645,6 +1643,33 @@ class ExtendedFamilyTabModule extends AbstractModule
     }
 
     /**
+     * Start with the close family and without statistics. Otherwise, the tab is very long for large families.
+     * Users can still select the other parts, and administrators can change all settings.
+     */
+    private function storeInitialSettings(): void
+    {
+        if ($this->getPreference('order') !== '') {
+            return;
+        }
+
+        foreach (['show_summary', 'show_summary_statistics', 'show_family_events', 'show_blood_relationships', 'show_relationship_coefficients', 'show_dna_support', 'show_generation_timeline', 'count_partner_chains', 'show_degree_labels', 'show_degree_table', 'show_parameters'] as $preference) {
+            $this->setPreference($preference, '1');
+        }
+
+        $this->setPreference('show_empty_block', '2');
+
+        $parts = ExtendedFamilySupport::listFamilyParts();
+
+        foreach ($parts as $part) {
+            $close = in_array($part, ['grandparents', 'uncles_and_aunts', 'cousins', 'nephews_and_nieces', 'grandchildren', 'parents_in_law'], true);
+            $this->setPreference('status-' . $part, $close ? 'on' : '0');
+            $this->setPreference(self::FAMILY_PART_SELECTABLE_PREFIX . $part, 'on');
+        }
+
+        $this->setPreference('order', implode(',', $parts));
+    }
+
+    /**
      * bootstrap
      *
      * Here is also a good place to register any views (templates) used by the module.
@@ -1653,6 +1678,8 @@ class ExtendedFamilyTabModule extends AbstractModule
      */
     public function boot(): void
     {
+        $this->storeInitialSettings();
+
         View::registerNamespace($this->name(), strtr($this->resourcesFolder() . 'views' . DIRECTORY_SEPARATOR, DIRECTORY_SEPARATOR, '/'));
     }
     

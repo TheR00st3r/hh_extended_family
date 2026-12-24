@@ -1,5 +1,9 @@
 # 🌳 **webtrees** module for Extended Family (hh_extended_family)
 
+> **This fork** works with the development version of webtrees 2.3 (tested with [TheR00st3r/webtrees](https://github.com/TheR00st3r/webtrees)):
+> addresses, sex values and dates of 2.3, and slim initial settings. All other features are unchanged.
+> The original is [hartenthaler/hh_extended_family](https://github.com/hartenthaler/hh_extended_family).
+
 ![Latest Release](https://img.shields.io/github/v/release/hartenthaler/hh_extended_family)
 ![Downloads](https://img.shields.io/github/downloads/hartenthaler/hh_extended_family/total?label=downloads)
 [![License: GPL v3](https://img.shields.io/badge/License-GPL%20v3-blue.svg)](http://www.gnu.org/licenses/gpl-3.0)

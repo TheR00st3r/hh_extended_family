@@ -77,7 +77,7 @@ class PartnerChainNode
      */
     public function getIndividualSex(): string
     {
-        return $this->individual->sex();
+        return \Hartenthaler\Webtrees\Module\ExtendedFamily\Support\WebtreesCompatibility::sexValue($this->individual);
     }
 
     /**

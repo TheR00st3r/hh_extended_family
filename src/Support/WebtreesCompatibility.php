@@ -16,9 +16,9 @@ use Fisharebest\Webtrees\Registry;
  */
 final class WebtreesCompatibility
 {
-    public static function sexValue(\Fisharebest\Webtrees\Individual $individual): string
+    public static function sexValue(?\Fisharebest\Webtrees\Individual $individual): string
     {
-        $sex = $individual->sex();
+        $sex = $individual?->sex() ?? '';
         return $sex instanceof \BackedEnum ? (string) $sex->value : $sex;
     }
 
@@ -92,5 +92,22 @@ final class WebtreesCompatibility
         }
 
         return $timestampFactory->now()->julianDay();
+    }
+
+    /** webtrees 2.3 uses class names instead of names such as "module" for its routes. */
+    public static function moduleRoute(array $parameters): string
+    {
+        return route(self::isWebtrees23() ? 'Fisharebest\\Webtrees\\Http\\RequestHandlers\\ModuleAction' : 'module', $parameters);
+    }
+
+    /** webtrees 2.3 moved the control panel to another namespace. */
+    public static function controlPanelRoute(): string
+    {
+        return route(self::isWebtrees23() ? 'Fisharebest\\Webtrees\\Http\\Controllers\\ControlPanel' : 'Fisharebest\\Webtrees\\Http\\RequestHandlers\\ControlPanel');
+    }
+
+    private static function isWebtrees23(): bool
+    {
+        return class_exists('Fisharebest\\Webtrees\\Http\\Controllers\\ControlPanel');
     }
 }

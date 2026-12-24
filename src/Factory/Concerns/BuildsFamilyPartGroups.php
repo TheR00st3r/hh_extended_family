@@ -197,7 +197,7 @@ trait BuildsFamilyPartGroups
         };
 
         return $matchesLifeStatus
-            && ExtendedFamilySupport::sexMatchesFilter($entry->individual->sex(), $filterOptions['sex']);
+            && ExtendedFamilySupport::sexMatchesFilter(\Hartenthaler\Webtrees\Module\ExtendedFamily\Support\WebtreesCompatibility::sexValue($entry->individual), $filterOptions['sex']);
     }
 
     /**

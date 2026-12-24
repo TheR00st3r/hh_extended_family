@@ -27,7 +27,7 @@ if ($headingId === $prev_id) {
 }
 $prev_id = $headingId;
 $i = 1;
-$sex = $referencePerson->canShow() ? $referencePerson->sex() : '';
+$sex = $referencePerson->canShow() ? \Hartenthaler\Webtrees\Module\ExtendedFamily\Support\WebtreesCompatibility::sexValue($referencePerson) : '';
 $sex = $sex instanceof \BackedEnum ? $sex->value : $sex;
 $childLabel = match ($group->groupName) {
     'Partners of biological children' => match ($sex) {

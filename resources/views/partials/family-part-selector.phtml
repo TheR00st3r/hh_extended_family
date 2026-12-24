@@ -21,7 +21,7 @@ $individualUrl = $individual->url();
         <summary class="btn btn-outline-secondary btn-sm">
             <?= I18N::translate('Choose family parts') ?>
         </summary>
-        <form method="post" class="border rounded p-2 mt-2" action="<?= e(route('module', [
+        <form method="post" class="border rounded p-2 mt-2" action="<?= e(\Hartenthaler\Webtrees\Module\ExtendedFamily\Support\WebtreesCompatibility::moduleRoute([
             'module' => $module,
             'action' => 'FamilyPartSelection',
             'tree'   => $individual->tree()->name(),

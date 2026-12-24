@@ -123,7 +123,7 @@ class FamilyPartSummaryPresenter
             return [$this->countSummary($counts, $this->terms('partners', $counts, $summaryName))];
         }
 
-        if ($extfam_obj->proband->indi->sex() === 'M') {
+        if (\Hartenthaler\Webtrees\Module\ExtendedFamily\Support\WebtreesCompatibility::sexValue($extfam_obj->proband->indi) === 'M') {
             return [
                 I18N::plural('%2$s has %1$d female partner and', '%2$s has %1$d female partners and', $familyPart->pfemaleCount, $familyPart->pfemaleCount, $summaryName)
                 . ' '
@@ -131,7 +131,7 @@ class FamilyPartSummaryPresenter
             ];
         }
 
-        if ($extfam_obj->proband->indi->sex() === 'F') {
+        if (\Hartenthaler\Webtrees\Module\ExtendedFamily\Support\WebtreesCompatibility::sexValue($extfam_obj->proband->indi) === 'F') {
             return [
                 I18N::plural('%2$s has %1$d male partner and', '%2$s has %1$d male partners and', $familyPart->pmaleCount, $familyPart->pmaleCount, $summaryName)
                 . ' '
@@ -151,7 +151,7 @@ class FamilyPartSummaryPresenter
      */
     private function partnerChainSummaryLines(object $extfam_obj, object $familyPart, string $filterOption, FamilyPartCounts $counts, string $summaryName): array
     {
-        $probandSex = $extfam_obj->proband->indi->sex();
+        $probandSex = \Hartenthaler\Webtrees\Module\ExtendedFamily\Support\WebtreesCompatibility::sexValue($extfam_obj->proband->indi);
         $probandSex = $probandSex instanceof \BackedEnum ? $probandSex->value : $probandSex;
         $lines = [];
 

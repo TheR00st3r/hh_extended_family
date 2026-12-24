@@ -67,7 +67,7 @@ final class RelationshipCoefficientBadge
         if ($module === '') {
             return '<span title="' . e($description) . '">' . $label . '</span>';
         }
-        $url = route('module', ['module' => $module, 'action' => 'RelationshipCoefficient',
+        $url = \Hartenthaler\Webtrees\Module\ExtendedFamily\Support\WebtreesCompatibility::moduleRoute(['module' => $module, 'action' => 'RelationshipCoefficient',
             'tree' => $person->tree()->name(), 'proband' => $context->proband->indi->xref(), 'xref' => $person->xref()]);
         return '<button type="button" class="btn btn-link p-0 d-print-none" data-hh-coefficient-tooltip '
             . 'data-bs-toggle="modal" data-bs-target="#wt-ajax-modal" data-wt-href="' . e($url)

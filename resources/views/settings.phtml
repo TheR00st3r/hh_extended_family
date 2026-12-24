@@ -2,7 +2,6 @@
 
 use Fisharebest\Webtrees\I18N;
 use Fisharebest\Webtrees\View;
-use Fisharebest\Webtrees\Http\RequestHandlers\ControlPanel;
 use Hartenthaler\Webtrees\Module\ExtendedFamily\ExtendedFamilySupport;
 use Hartenthaler\Webtrees\Module\ExtendedFamily\Internationalization\MoreI18N;
 use Hartenthaler\Webtrees\Module\ExtendedFamily\PlaceAbbreviation;
@@ -76,7 +75,7 @@ $coreYes = MoreI18N::xlate('yes');
 
 ?>
 
-<?= view('components/breadcrumbs', ['links' => [route(ControlPanel::class) => $coreControlPanel, $title]]) ?>
+<?= view('components/breadcrumbs', ['links' => [\Hartenthaler\Webtrees\Module\ExtendedFamily\Support\WebtreesCompatibility::controlPanelRoute() => $coreControlPanel, $title]]) ?>
 
 <h1><?= $title ?></h1>
 <p><?= $description ?></p>

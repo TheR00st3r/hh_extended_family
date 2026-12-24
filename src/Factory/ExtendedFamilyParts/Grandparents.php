@@ -136,7 +136,7 @@ class Grandparents extends ExtendedFamilyPart
      */
     private function biologicalParentGroupName(Individual $parent): string
     {
-        return match ($parent->sex()) {
+        return match (\Hartenthaler\Webtrees\Module\ExtendedFamily\Support\WebtreesCompatibility::sexValue($parent)) {
             'M'     => self::GROUP_GRANDPARENTS_FATHER_BIO,
             'F'     => self::GROUP_GRANDPARENTS_MOTHER_BIO,
             default => self::GROUP_GRANDPARENTS_U_BIO,
@@ -151,7 +151,7 @@ class Grandparents extends ExtendedFamilyPart
      */
     private function socialParentOfBiologicalParentGroupName(Individual $parent): string
     {
-        return match ($parent->sex()) {
+        return match (\Hartenthaler\Webtrees\Module\ExtendedFamily\Support\WebtreesCompatibility::sexValue($parent)) {
             'M'     => self::GROUP_GRANDPARENTS_FATHER_SOCIAL,
             'F'     => self::GROUP_GRANDPARENTS_MOTHER_SOCIAL,
             default => self::GROUP_GRANDPARENTS_U_SOCIAL,
@@ -168,7 +168,7 @@ class Grandparents extends ExtendedFamilyPart
     private function parentsOfParentGroupName(Individual $parent, string $parentGroupName): string
     {
         if ($parentGroupName === Parents::GROUP_PARENTS_SOCIAL) {
-            return match ($parent->sex()) {
+            return match (\Hartenthaler\Webtrees\Module\ExtendedFamily\Support\WebtreesCompatibility::sexValue($parent)) {
                 'M'     => self::GROUP_GRANDPARENTS_SOCIAL_FATHER,
                 'F'     => self::GROUP_GRANDPARENTS_SOCIAL_MOTHER,
                 default => self::GROUP_GRANDPARENTS_SOCIAL_PARENT,
@@ -188,7 +188,7 @@ class Grandparents extends ExtendedFamilyPart
     private function stepparentsOfParentGroupName(Individual $parent, string $parentGroupName): string
     {
         if ($parentGroupName === Parents::GROUP_PARENTS_BIO) {
-            return match ($parent->sex()) {
+            return match (\Hartenthaler\Webtrees\Module\ExtendedFamily\Support\WebtreesCompatibility::sexValue($parent)) {
                 'M'     => self::GROUP_GRANDPARENTS_FATHER_STEP,
                 'F'     => self::GROUP_GRANDPARENTS_MOTHER_STEP,
                 default => self::GROUP_GRANDPARENTS_U_STEP,
@@ -196,7 +196,7 @@ class Grandparents extends ExtendedFamilyPart
         }
 
         if ($parentGroupName === Parents::GROUP_PARENTS_SOCIAL) {
-            return match ($parent->sex()) {
+            return match (\Hartenthaler\Webtrees\Module\ExtendedFamily\Support\WebtreesCompatibility::sexValue($parent)) {
                 'M'     => self::GROUP_GRANDPARENTS_SOCIAL_FATHER_STEP,
                 'F'     => self::GROUP_GRANDPARENTS_SOCIAL_MOTHER_STEP,
                 default => self::GROUP_GRANDPARENTS_SOCIAL_PARENT_STEP,

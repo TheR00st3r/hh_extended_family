@@ -248,9 +248,9 @@ class ProbandName
      */
     private static function selectNameSex(Individual $individual, string $nMale, string $nFemale, string $nUnknown): string
     {
-        if ($individual->sex() == 'M') {
+        if (\Hartenthaler\Webtrees\Module\ExtendedFamily\Support\WebtreesCompatibility::sexValue($individual) == 'M') {
             return $nMale;
-        } elseif ($individual->sex() == 'F') {
+        } elseif (\Hartenthaler\Webtrees\Module\ExtendedFamily\Support\WebtreesCompatibility::sexValue($individual) == 'F') {
             return $nFemale;
         } else {
             return $nUnknown;

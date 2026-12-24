@@ -88,7 +88,7 @@ class Godparents_witnesses extends ExtendedFamilyPart
             'only_dead' => $individual->isDead(),
             default => true,
         };
-        return $aliveMatches && ExtendedFamilySupport::sexMatchesFilter($individual->sex(), $filterOptions['sex']);
+        return $aliveMatches && ExtendedFamilySupport::sexMatchesFilter(\Hartenthaler\Webtrees\Module\ExtendedFamily\Support\WebtreesCompatibility::sexValue($individual), $filterOptions['sex']);
     }
 
     private function addCountersAssociatedEntries(): void

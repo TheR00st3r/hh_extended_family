@@ -15,7 +15,7 @@ use HuHwt\WebtreesMods\ClippingsCartEnhanced\ClippingsCartEnhancedModule;
  */
 
 $uses_internal_action = true;
-$action_url           = route('module', [
+$action_url           = \Hartenthaler\Webtrees\Module\ExtendedFamily\Support\WebtreesCompatibility::moduleRoute([
     'module' => $module,
     'action' => 'ClippingsCart',
     'tree'   => $tree_name,

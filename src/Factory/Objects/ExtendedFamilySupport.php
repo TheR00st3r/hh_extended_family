@@ -612,7 +612,7 @@ class ExtendedFamilySupport
             $record = $event->record();
             $type = $record instanceof Individual ? 'individual' : ($record instanceof Family ? 'family' : '');
             if ($type !== '') {
-                $url = route('module', ['module' => $placeDisplay->module,
+                $url = \Hartenthaler\Webtrees\Module\ExtendedFamily\Support\WebtreesCompatibility::moduleRoute(['module' => $placeDisplay->module,
                     'action' => 'GovPlace', 'tree' => $record->tree()->name(), 'xref' => $record->xref(),
                     'type' => $type, 'fact' => $event->id()]);
                 $prefix = $places !== [] ? ' | ' : ($shortPlace === '' ? ' — ' : '');
@@ -708,8 +708,8 @@ class ExtendedFamilySupport
         $deathPlace = strip_tags($individual->getDeathPlace()->shortName());
         $birthDate = "\u{2068}" . strip_tags($birth->date()->display()) . "\u{2069}";
         $deathDate = "\u{2068}" . strip_tags($individual->getDeathDate()->display()) . "\u{2069}";
-        $birthYear = $birth->date()->minimumDate()->format('%Y');
-        $deathYear = $individual->getDeathDate()->maximumDate()->format('%Y');
+        $birthYear = $birth->date()->minimumDate()->year() ?: '';
+        $deathYear = $individual->getDeathDate()->maximumDate()->year() ?: '';
 
         if ($birthYear === '') {
             $birthYear = I18N::translate('…');
@@ -754,7 +754,7 @@ class ExtendedFamilySupport
      */
     public static function latestFactSummary(Individual $individual, string $tag, PlaceDisplayConfig $placeDisplay, bool $withoutLabel = false): string
     {
-        $facts = array_values($individual->facts([$tag])->all());
+        $facts = array_values(\Hartenthaler\Webtrees\Module\ExtendedFamily\Support\WebtreesCompatibility::collectionArray($individual->facts([$tag])));
         if ($facts === []) {
             return '';
         }
@@ -1096,7 +1096,7 @@ class ExtendedFamilySupport
     {
         $isHalfSibling = $referenceSibling instanceof Individual && self::areHalfSiblings($sibling, $referenceSibling);
 
-        return match ($sibling->sex()) {
+        return match (\Hartenthaler\Webtrees\Module\ExtendedFamily\Support\WebtreesCompatibility::sexValue($sibling)) {
             'M'     => ($isHalfSibling ? I18N::translate('Half-brother') : MoreI18N::xlate('Brother')),
             'F'     => ($isHalfSibling ? I18N::translate('Half-sister') : MoreI18N::xlate('Sister')),
             default => ($isHalfSibling ? I18N::translate('Half-sibling') : MoreI18N::xlate('Sibling')),

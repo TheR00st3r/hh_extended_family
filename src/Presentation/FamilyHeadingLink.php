@@ -24,7 +24,7 @@ final class FamilyHeadingLink
         if ($presenter->events($family) === [] && $presenter->children($family) === []) {
             return $link;
         }
-        $url = route('module', [
+        $url = \Hartenthaler\Webtrees\Module\ExtendedFamily\Support\WebtreesCompatibility::moduleRoute([
             'module' => $module,
             'action' => 'FamilyEvents',
             'tree' => $family->tree()->name(),

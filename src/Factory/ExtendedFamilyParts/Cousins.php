@@ -106,7 +106,7 @@ class Cousins extends ExtendedFamilyPart
             return $isHalfSibling ? self::GROUP_COUSINS_HALF_STEP : self::GROUP_COUSINS_FULL_STEP;
         }
 
-        return match ($referenceParent->sex()) {
+        return match (\Hartenthaler\Webtrees\Module\ExtendedFamily\Support\WebtreesCompatibility::sexValue($referenceParent)) {
             'M'     => $isHalfSibling ? self::GROUP_COUSINS_HALF_FATHER : self::GROUP_COUSINS_FULL_FATHER,
             'F'     => $isHalfSibling ? self::GROUP_COUSINS_HALF_MOTHER : self::GROUP_COUSINS_FULL_MOTHER,
             default => $isHalfSibling ? self::GROUP_COUSINS_HALF_U : self::GROUP_COUSINS_FULL_U,

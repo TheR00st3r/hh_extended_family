@@ -172,11 +172,11 @@ class Partner_chains extends ExtendedFamilyPart
         } elseif ($filterOptions['alive'] == 'only_dead' && !$individual->isDead()) {
             $comment = self::FILTER_LIVING;
         } else {                                    // comment for dead/alive is more important than for sex
-            if ($filterOptions['sex'] == 'only_M' && !ExtendedFamilySupport::sexMatchesFilter($individual->sex(), $filterOptions['sex'])) {
+            if ($filterOptions['sex'] == 'only_M' && !ExtendedFamilySupport::sexMatchesFilter(\Hartenthaler\Webtrees\Module\ExtendedFamily\Support\WebtreesCompatibility::sexValue($individual), $filterOptions['sex'])) {
                 $comment = self::FILTER_MALE;
-            } elseif ($filterOptions['sex'] == 'only_F' && !ExtendedFamilySupport::sexMatchesFilter($individual->sex(), $filterOptions['sex'])) {
+            } elseif ($filterOptions['sex'] == 'only_F' && !ExtendedFamilySupport::sexMatchesFilter(\Hartenthaler\Webtrees\Module\ExtendedFamily\Support\WebtreesCompatibility::sexValue($individual), $filterOptions['sex'])) {
                 $comment = self::FILTER_FEMALE;
-            } elseif ($filterOptions['sex'] == 'only_U' && !ExtendedFamilySupport::sexMatchesFilter($individual->sex(), $filterOptions['sex'])) {
+            } elseif ($filterOptions['sex'] == 'only_U' && !ExtendedFamilySupport::sexMatchesFilter(\Hartenthaler\Webtrees\Module\ExtendedFamily\Support\WebtreesCompatibility::sexValue($individual), $filterOptions['sex'])) {
                 $comment = self::FILTER_UNKNOWN;
             }
         }

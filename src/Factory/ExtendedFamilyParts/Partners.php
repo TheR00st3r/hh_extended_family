@@ -162,17 +162,17 @@ class Partners extends ExtendedFamilyPart
      */
     private function levirateSororateLabel(Individual $partner, array $partners, int|string $partnerKey): string
     {
-        if (!in_array($partner->sex(), ['M', 'F'], true)) {
+        if (!in_array(\Hartenthaler\Webtrees\Module\ExtendedFamily\Support\WebtreesCompatibility::sexValue($partner), ['M', 'F'], true)) {
             return '';
         }
 
         foreach ($partners as $otherKey => $otherPartner) {
-            if ($otherKey === $partnerKey || $otherPartner->individual->xref() === $partner->xref() || $otherPartner->individual->sex() !== $partner->sex()) {
+            if ($otherKey === $partnerKey || $otherPartner->individual->xref() === $partner->xref() || \Hartenthaler\Webtrees\Module\ExtendedFamily\Support\WebtreesCompatibility::sexValue($otherPartner->individual) !== \Hartenthaler\Webtrees\Module\ExtendedFamily\Support\WebtreesCompatibility::sexValue($partner)) {
                 continue;
             }
 
             if (ExtendedFamilySupport::areSiblings($partner, $otherPartner->individual)) {
-                return $partner->sex() === 'M'
+                return \Hartenthaler\Webtrees\Module\ExtendedFamily\Support\WebtreesCompatibility::sexValue($partner) === 'M'
                     ? I18N::translate('Levirate')
                     : I18N::translate('Sororate');
             }

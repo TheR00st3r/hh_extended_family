@@ -124,7 +124,7 @@ trait BuildsAncestorBranches
                     $branch
                 );
                 foreach ($members as $obj) {
-                    $this->addIndividualToFamily($obj, $config->familyPartForSex($branch, $parent->getIndividual()->sex()));
+                    $this->addIndividualToFamily($obj, $config->familyPartForSex($branch, \Hartenthaler\Webtrees\Module\ExtendedFamily\Support\WebtreesCompatibility::sexValue($parent->getIndividual())));
                 }
             }
         }

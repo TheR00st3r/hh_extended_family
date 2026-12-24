@@ -25,7 +25,7 @@ final class DnaSupportBadge
         $label = $exception ? I18N::translate('DNA-supported connection — exception')
             : I18N::translate('DNA-supported connection');
         $description = $label . ': ' . self::levelName($level);
-        $url = route('module', ['module' => $module, 'action' => 'DnaSupport',
+        $url = \Hartenthaler\Webtrees\Module\ExtendedFamily\Support\WebtreesCompatibility::moduleRoute(['module' => $module, 'action' => 'DnaSupport',
             'tree' => $person->tree()->name(), 'proband' => $context->proband->indi->xref(), 'xref' => $person->xref()]);
         return '<button type="button" class="btn btn-link btn-sm hh-dna-support d-print-none" '
             . 'data-dna-level="' . $level . '" data-bs-toggle="modal" data-bs-target="#wt-ajax-modal" '

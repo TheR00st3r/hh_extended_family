@@ -43,9 +43,9 @@ use Hartenthaler\Webtrees\Module\ExtendedFamily\Internationalization\MoreI18N;
                                     <?php $linkReferencePerson = $referencePerson instanceof Individual ? (ExtendedFamilySupport::recordLink($referencePerson)) : '' ?>
                                     <?php if ($propName == 'great_grandparents'): ?>
                                         <h5><?= I18N::translate('%1$s %2$s connected with %3$s', $familyStatus . ':', $linkParents, $linkReferencePerson) ?></h5>
-                                    <?php elseif ($referencePerson instanceof Individual && $referencePerson->sex() == 'M'): ?>
+                                    <?php elseif ($referencePerson instanceof Individual && \Hartenthaler\Webtrees\Module\ExtendedFamily\Support\WebtreesCompatibility::sexValue($referencePerson) == 'M'): ?>
                                         <h5><?= I18N::translate('%1$s %2$s, parents of stepfather %3$s', $familyStatus . ':', $linkParents, $linkReferencePerson) ?></h5>
-                                    <?php elseif ($referencePerson instanceof Individual && $referencePerson->sex() == 'F'): ?>
+                                    <?php elseif ($referencePerson instanceof Individual && \Hartenthaler\Webtrees\Module\ExtendedFamily\Support\WebtreesCompatibility::sexValue($referencePerson) == 'F'): ?>
                                         <h5><?= I18N::translate('%1$s %2$s, parents of stepmother %3$s', $familyStatus . ':', $linkParents, $linkReferencePerson) ?></h5>
                                     <?php else: ?>
                                         <h5><?= I18N::translate('%1$s %2$s, parents of stepparent %3$s', $familyStatus . ':', $linkParents, $linkReferencePerson) ?></h5>
@@ -55,9 +55,9 @@ use Hartenthaler\Webtrees\Module\ExtendedFamily\Internationalization\MoreI18N;
                                     <?php $linkReferencePerson = $referencePerson instanceof Individual ? (ExtendedFamilySupport::recordLink($referencePerson)) : '' ?>
                                     <?php if ($propName == 'great_grandparents'): ?>
                                         <h5><?= I18N::translate('%1$s %2$s connected with %3$s as grandparents', $familyStatus . ':', $linkParents, $linkReferencePerson) ?></h5>
-                                    <?php elseif ($referencePerson instanceof Individual && $referencePerson->sex() == 'M'): ?>
+                                    <?php elseif ($referencePerson instanceof Individual && \Hartenthaler\Webtrees\Module\ExtendedFamily\Support\WebtreesCompatibility::sexValue($referencePerson) == 'M'): ?>
                                         <h5><?= I18N::translate('%1$s %2$s, grandparents of stepfather %3$s', $familyStatus . ':', $linkParents, $linkReferencePerson) ?></h5>
-                                    <?php elseif ($referencePerson instanceof Individual && $referencePerson->sex() == 'F'): ?>
+                                    <?php elseif ($referencePerson instanceof Individual && \Hartenthaler\Webtrees\Module\ExtendedFamily\Support\WebtreesCompatibility::sexValue($referencePerson) == 'F'): ?>
                                         <h5><?= I18N::translate('%1$s %2$s, grandparents of stepmother %3$s', $familyStatus . ':', $linkParents, $linkReferencePerson) ?></h5>
                                     <?php else: ?>
                                         <h5><?= I18N::translate('%1$s %2$s, grandparents of stepparent %3$s', $familyStatus . ':', $linkParents, $linkReferencePerson) ?></h5>
@@ -69,12 +69,12 @@ use Hartenthaler\Webtrees\Module\ExtendedFamily\Internationalization\MoreI18N;
                                     <?php $isHalfSibling = $referencePerson instanceof Individual && ExtendedFamilySupport::areHalfSiblings($indi, $referencePerson) ?>
                                     <?php $siblingLabel = ($isHalfSibling ? I18N::translate('Half siblings') : I18N::translate('Full siblings')) ?>
                                     <?php $referenceParentLabel = $propName == 'grandaunts_uncles'
-                                        ? match ($referencePerson?->sex()) {
+                                        ? match (\Hartenthaler\Webtrees\Module\ExtendedFamily\Support\WebtreesCompatibility::sexValue($referencePerson)) {
                                             'M'     => I18N::translate('Grandfather'),
                                             'F'     => I18N::translate('Grandmother'),
                                             default => I18N::translate('Grandparent'),
                                         }
-                                        : match ($referencePerson?->sex()) {
+                                        : match (\Hartenthaler\Webtrees\Module\ExtendedFamily\Support\WebtreesCompatibility::sexValue($referencePerson)) {
                                             'M'     => MoreI18N::xlate('Father'),
                                             'F'     => MoreI18N::xlate('Mother'),
                                             default => I18N::translate('Parent'),
@@ -95,12 +95,12 @@ use Hartenthaler\Webtrees\Module\ExtendedFamily\Internationalization\MoreI18N;
                                     <?php $isHalfSibling = $referencePerson instanceof Individual && ExtendedFamilySupport::areHalfSiblings($indi, $referencePerson) ?>
                                     <?php $siblingLabel = ($isHalfSibling ? I18N::translate('Half siblings') : I18N::translate('Full siblings')) ?>
                                     <?php $referenceParentLabel = $propName == 'grandaunts_uncles'
-                                        ? match ($referencePerson?->sex()) {
+                                        ? match (\Hartenthaler\Webtrees\Module\ExtendedFamily\Support\WebtreesCompatibility::sexValue($referencePerson)) {
                                             'M'     => I18N::translate('Grandfather'),
                                             'F'     => I18N::translate('Grandmother'),
                                             default => I18N::translate('Grandparent'),
                                         }
-                                        : match ($referencePerson?->sex()) {
+                                        : match (\Hartenthaler\Webtrees\Module\ExtendedFamily\Support\WebtreesCompatibility::sexValue($referencePerson)) {
                                             'M'     => MoreI18N::xlate('Father'),
                                             'F'     => MoreI18N::xlate('Mother'),
                                             default => I18N::translate('Parent'),

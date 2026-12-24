@@ -22,7 +22,7 @@ final readonly class VisibilityPolicy
         if (!$this->record($record)) {
             return [];
         }
-        return array_values(array_filter($record->facts($tags)->all(),
+        return array_values(array_filter(\Hartenthaler\Webtrees\Module\ExtendedFamily\Support\WebtreesCompatibility::collectionArray($record->facts($tags)),
             static fn ($fact): bool => $fact->canShow() && !$fact->isPendingDeletion()));
     }
 }
